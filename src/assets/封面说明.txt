@@ -1,0 +1,10 @@
+由内置 image_gen 工具生成 Covers.png。四张插画在播放器中分别取自四个象限。
+
+Use case: illustration-story
+Asset type: Four coordinated square instrumental record cover artworks on a precise square 2 by 2 grid. Full bleed NO gutters, no seams or borders. Four equal edge-to-edge squares meeting at the exact center, each designed to be cropped out as a standalone album sleeve. No typography whatsoever.
+Style: exquisite art-directed mid-century Japanese travel posters, screenprinted gouache and delicate halftone paper grain, flat bold shapes, beautifully composed dramatic light and shadows, expressive foliage, nostalgic city pop atmosphere. Restrained detail, instantly iconic silhouettes legible at thumbnail size, luminous colors.
+Top LEFT square, the main artwork: Tangerine sunset over the ocean as seen from a hillside, a large pale yellow sun just above the horizon in a deep vermilion-orange sky with a few thin peach clouds, a tiny white sailboat on the sunlit glistening golden orange ocean, layers of dusky purple headlands fading into the distance on the right, a dark indigo silhouette of a windswept pine branch reaching in from upper left, dark coastal flowers and grasses framing bottom left. Cinematic, calm, saturated and striking. 
+Top RIGHT square: Turquoise blue summer sky with huge cream billowing clouds, tiny red rural train running along an elevated track through bright green sunlit rolling hills and yellow wildflowers. 
+Bottom LEFT square: Mauve lavender and rose pink rainy city evening, a single person with a bright red umbrella walking along a wet street in a dreamy neighborhood with a warmly lit little coffee shop, soft reflections.
+Bottom RIGHT square: deep cobalt midnight blue sky with stars, a thin luminous crescent moon and a shooting star above a blue alpine lake, misty silhouettes of mountains, pine trees in foreground, a single rustic cabin with golden light in its windows.
+Absolutely no lettering, no text, no logos, no frames, no mockup, no vinyl records. Fill the entire square image with the four distinct square illustrations.
