@@ -1,0 +1,237 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="800" Height="588" Background="#F4F8F6" Language="zh-CN"
+      TextElement.FontFamily="Microsoft YaHei UI, Microsoft YaHei"
+      TextElement.FontSize="14" TextElement.Foreground="#193D32"
+      TextOptions.TextRenderingMode="Grayscale">
+  <Grid.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#D4E4DC"/>
+      <Setter Property="Foreground" Value="#254C40"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="13,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="ButtonBorder" CornerRadius="8" Padding="{TemplateBinding Padding}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#3A9278"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value=".78"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#3A9278"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value=".42"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#176B54"/>
+      <Setter Property="BorderBrush" Value="#176B54"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style TargetType="DatePicker">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="SelectedDateFormat" Value="Short"/>
+    </Style>
+    <Style x:Key="CalendarDate" TargetType="CalendarDayButton">
+      <Setter Property="Foreground" Value="#274237"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="MinWidth" Value="22"/>
+      <Setter Property="MinHeight" Value="21"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CalendarDayButton">
+            <Border x:Name="Day" Margin="1" CornerRadius="4" Background="{TemplateBinding Background}"
+                    BorderThickness="1" BorderBrush="Transparent"
+                    TextElement.Foreground="{TemplateBinding Foreground}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsInactive" Value="True">
+                <Setter TargetName="Day" Property="Opacity" Value=".52"/>
+              </Trigger>
+              <Trigger Property="IsToday" Value="True">
+                <Setter TargetName="Day" Property="BorderBrush" Value="#84B09D"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Day" Property="BorderBrush" Value="#487E69"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Day" Property="BorderBrush" Value="#487E69"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Day" Property="Background" Value="#216B57"/>
+                <Setter TargetName="Day" Property="TextElement.Foreground" Value="White"/>
+                <Setter TargetName="Day" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Day" Property="Opacity" Value=".35"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+
+  <Grid x:Name="GoalsBody" Margin="28,22">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="58"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="长时目标" FontSize="30" FontWeight="Bold" VerticalAlignment="Top"/>
+    <Button x:Name="NewGoal" Content="+ 新建目标" Style="{StaticResource Primary}"
+            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,0,0"/>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="272"/>
+        <ColumnDefinition Width="16"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <Border Background="White" BorderBrush="#DAE8E0" BorderThickness="1" CornerRadius="16" Padding="16">
+        <StackPanel>
+          <Grid Height="34">
+            <TextBlock Text="日历" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="Today" Content="今天" Height="30"/>
+              <Button x:Name="ExpandCalendar" Content="放大" Height="30" Margin="6,0,0,0"
+                      AutomationProperties.Name="放大日历"/>
+            </StackPanel>
+          </Grid>
+          <Viewbox x:Name="CompactCalendar" Height="214" Margin="0,9,0,0">
+            <Calendar x:Name="Calendar" SelectionMode="SingleDate" FirstDayOfWeek="Monday"
+                      IsTodayHighlighted="True" AutomationProperties.Name="目标日历"/>
+          </Viewbox>
+          <TextBlock Text="绿色日期有目标" FontSize="12" Foreground="#496E60"
+                     HorizontalAlignment="Center" Margin="0,4,0,0"/>
+          <Border Height="1" Background="#E0EAE4" Margin="0,20,0,17"/>
+          <TextBlock x:Name="CalendarSummary" FontSize="14" FontWeight="DemiBold" TextWrapping="Wrap"/>
+          <Button x:Name="ShowAll" Content="显示全部目标" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="2" Background="White" BorderBrush="#DAE8E0" BorderThickness="1"
+              CornerRadius="16" Padding="16,12">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="28"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="204"/>
+          </Grid.RowDefinitions>
+          <TextBlock x:Name="ListHeading" Text="全部目标" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+          <Grid Grid.Row="1" Margin="0,4,0,8">
+            <ListBox x:Name="GoalsList" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.Name="长时目标列表" Padding="0">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                  <Setter Property="Margin" Value="0,0,0,4"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="GoalRow" Padding="10,6" CornerRadius="8"
+                                Background="#F4F8F6" BorderBrush="Transparent" BorderThickness="1">
+                          <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="GoalRow" Property="Background" Value="#EAF4EF"/>
+                          </Trigger>
+                          <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="GoalRow" Property="Background" Value="#E2F2EA"/>
+                            <Setter TargetName="GoalRow" Property="BorderBrush" Value="#75AC98"/>
+                          </Trigger>
+                          <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="GoalRow" Property="BorderBrush" Value="#287D64"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel>
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="DemiBold"/>
+                    <TextBlock Text="{Binding Period}" Foreground="#516D62" FontSize="12" Margin="0,3,0,0"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12"
+                       TextAlignment="Center" TextWrapping="Wrap" Foreground="#526F63" IsHitTestVisible="False"/>
+          </Grid>
+          <Border Grid.Row="2" Background="#E0EAE4"/>
+
+          <StackPanel Grid.Row="3" Margin="0,12,0,0">
+            <TextBlock x:Name="EditorHeading" Text="新建目标" FontSize="17" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="GoalTitle" Height="34" Foreground="#193D32" Background="#FBFDFC"
+                     BorderBrush="#B8D0C3" VerticalContentAlignment="Center" Padding="8,0"
+                     AutomationProperties.Name="目标名称"/>
+            <Grid Margin="0,7,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="开始日期" Foreground="#496E60" FontSize="12" Margin="0,0,0,3"/>
+                <DatePicker x:Name="StartDate" AutomationProperties.Name="开始日期"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="结束日期" Foreground="#496E60" FontSize="12" Margin="0,0,0,3"/>
+                <DatePicker x:Name="EndDate" AutomationProperties.Name="结束日期"/>
+              </StackPanel>
+            </Grid>
+            <TextBlock x:Name="Feedback" FontSize="12" Height="21" Margin="0,2,0,0" VerticalAlignment="Center"/>
+            <Grid>
+              <Button x:Name="DeleteGoal" Content="删除目标" Foreground="#9B3F35"
+                      HorizontalAlignment="Left" IsEnabled="False"/>
+              <Button x:Name="SaveGoal" Content="保存目标" HorizontalAlignment="Right" Style="{StaticResource Primary}"/>
+            </Grid>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+
+  <Grid x:Name="CalendarOverlay" Panel.ZIndex="1" Visibility="Collapsed" Background="#6B153128"
+        Focusable="True" KeyboardNavigation.TabNavigation="Cycle">
+    <Border Width="484" Height="488" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Background="White" BorderBrush="#CCDFD6" BorderThickness="1" CornerRadius="18" Padding="24,17,24,15">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="40"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="23"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="日历" FontSize="21" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,0,4"/>
+        <Viewbox x:Name="ExpandedCalendar" Grid.Row="1" Margin="0,1,0,8"/>
+        <TextBlock Grid.Row="2" Text="点击日历外的空白处恢复" FontSize="12" Foreground="#496E60"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Grid>

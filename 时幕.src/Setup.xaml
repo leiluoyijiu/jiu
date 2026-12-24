@@ -1,0 +1,242 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="520" Height="584" Background="White"
+      TextElement.FontFamily="Microsoft YaHei UI, Microsoft YaHei" TextElement.FontSize="14"
+      TextElement.Foreground="#1C3A34" TextOptions.TextFormattingMode="Ideal"
+      TextOptions.TextRenderingMode="Grayscale">
+  <Grid.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#DBE5E1"/>
+      <Setter Property="Foreground" Value="#3D514C"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" CornerRadius="9" SnapsToDevicePixels="True"
+                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#F1F8F5"/>
+                <Setter TargetName="Frame" Property="BorderBrush" Value="#8CB9AA"/>
+              </Trigger>
+              <Trigger Property="Tag" Value="selected">
+                <Setter TargetName="Frame" Property="Background" Value="#E4F4ED"/>
+                <Setter TargetName="Frame" Property="BorderBrush" Value="#2D886F"/>
+                <Setter Property="Foreground" Value="#10644F"/>
+                <Setter Property="FontWeight" Value="DemiBold"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#CEEADF"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Frame" Property="BorderBrush" Value="#1B6953"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Caption" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Width" Value="38"/>
+      <Setter Property="Height" Value="33"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+    </Style>
+    <Style x:Key="TimeField" TargetType="TextBox">
+      <Setter Property="MinWidth" Value="77"/>
+      <Setter Property="Height" Value="78"/>
+      <Setter Property="FontFamily" Value="Segoe UI"/>
+      <Setter Property="FontSize" Value="60"/>
+      <Setter Property="Foreground" Value="#143F36"/>
+      <Setter Property="TextAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="0,-3,0,0"/>
+      <Setter Property="CaretBrush" Value="#18715A"/>
+      <Setter Property="SelectionBrush" Value="#54AC90"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Number" Background="Transparent" BorderThickness="0,0,0,1.5" BorderBrush="#B3CDC3">
+              <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Number" Property="BorderBrush" Value="#5C9785"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Number" Property="BorderBrush" Value="#16725A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LineIcon" TargetType="Path">
+      <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+      <Setter Property="StrokeThickness" Value="1.45"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="Width" Value="18"/>
+      <Setter Property="Height" Value="18"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+  </Grid.Resources>
+
+  <Grid Height="241" VerticalAlignment="Top" ClipToBounds="True">
+    <Grid.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint=".2,1">
+        <GradientStop Color="#EDF7F2" Offset="0"/>
+        <GradientStop Color="#FBFCF6" Offset=".66"/>
+        <GradientStop Color="White" Offset="1"/>
+      </LinearGradientBrush>
+    </Grid.Background>
+    <Canvas IsHitTestVisible="False">
+      <Canvas.OpacityMask>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="Transparent" Offset=".44"/>
+          <GradientStop Color="White" Offset=".62"/>
+        </LinearGradientBrush>
+      </Canvas.OpacityMask>
+      <Ellipse Width="60" Height="60" Canvas.Left="376" Canvas.Top="65" Fill="#FFDA98"/>
+      <Path Fill="#D6EAE0" Data="M219,171 Q273,154 299,135 Q320,119 337,126 C360,134 406,93 427,95 S466,114 488,111 L528,101 V207 H219Z"/>
+      <Path Fill="#B7D9CC" Data="M228,186 C264,164 297,165 328,147 S379,111 405,122 S464,143 482,134 L526,111 V220 H228Z"/>
+      <Path Fill="#8EBCB0" Data="M267,191 C322,167 341,180 376,156 S430,143 463,120 Q488,99 525,91 V234 H267Z"/>
+      <Path Fill="#649D8D" Data="M315,210 Q333,177 387,171 C429,165 454,144 475,145 Q494,141 525,121 V233 H315Z"/>
+      <Path Stroke="#537D70" StrokeThickness="1.55" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+            Data="M314,91 Q320,90 323,95 Q325,90 332,88 M335,77 Q340,77 342,80 Q345,76 349,76 M355,96 Q359,95 361,98 Q363,94 367,94"/>
+      <Path Fill="#497F70" Data="M364,212 Q407,176 449,171 L457,156 454,157 459,149 457,149 461,142 465,150 463,149 468,157 465,156 471,166 480,164 485,153 483,154 488,144 486,145 491,133 496,145 494,144 499,154 496,153 501,161 526,146 V244 H363Z"/>
+      <Rectangle Width="520" Height="241">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#00FFFFFF" Offset=".49"/>
+            <GradientStop Color="#62FFFFFF" Offset=".70"/>
+            <GradientStop Color="White" Offset=".96"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+    </Canvas>
+  </Grid>
+  <Grid x:Name="TitleBar" Height="54" VerticalAlignment="Top" Background="Transparent">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="23,0,0,0">
+      <Image x:Name="TitleIcon" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality">
+        <Image.Clip>
+          <RectangleGeometry Rect="0,0,26,26" RadiusX="6" RadiusY="6"/>
+        </Image.Clip>
+      </Image>
+      <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="Bold" FontSize="15" Text="时幕"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+      <Button x:Name="LongGoals" Height="33" Padding="10,0" Margin="0,0,8,0"
+              Background="#F4FAF7" ToolTip="查看日历和长期计划">
+        <StackPanel Orientation="Horizontal">
+          <Path Style="{StaticResource LineIcon}" Data="M2,5 H16 V16 H2 Z M2,8 H16 M6,2 V6 M12,2 V6"/>
+          <TextBlock Text="长时目标"/>
+        </StackPanel>
+      </Button>
+      <Button x:Name="Minimize" Style="{StaticResource Caption}" AutomationProperties.Name="最小化">
+        <Path Stroke="#405D53" StrokeThickness="1.4" Data="M0,5 H12" Width="12" Height="10"/>
+      </Button>
+      <Button x:Name="Close" Style="{StaticResource Caption}" AutomationProperties.Name="关闭">
+        <Path Stroke="#405D53" StrokeThickness="1.4" Data="M1,1 L11,11 M1,11 L11,1" Width="12" Height="12"/>
+      </Button>
+    </StackPanel>
+  </Grid>
+
+  <StackPanel Margin="34,74,34,0">
+    <StackPanel Orientation="Horizontal" Height="23">
+      <TextBlock Text="专注时长" FontWeight="DemiBold" FontSize="16" VerticalAlignment="Center"/>
+      <TextBlock Text="点击数字修改" FontSize="12" Foreground="#637F76" Margin="12,2,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,1,0,0" Height="78">
+      <TextBox x:Name="Minutes" Style="{StaticResource TimeField}" MaxLength="3" Text="25"
+               AutomationProperties.Name="分钟" ToolTip="输入 0 到 999 分钟，也可以用上下方向键调整"/>
+      <TextBlock Text="分" FontSize="17" VerticalAlignment="Bottom" Margin="9,0,16,11"/>
+      <TextBox x:Name="Seconds" Style="{StaticResource TimeField}" MaxLength="2" Text="00"
+               AutomationProperties.Name="秒" ToolTip="输入 0 到 59 秒，也可以用上下方向键调整"/>
+      <TextBlock Text="秒" FontSize="17" VerticalAlignment="Bottom" Margin="9,0,0,11"/>
+    </StackPanel>
+    <UniformGrid x:Name="Durations" Rows="1" Margin="-4,23,-4,0" Height="40"/>
+
+    <TextBlock Text="专注目标" FontWeight="DemiBold" FontSize="16" Margin="0,28,0,11"/>
+    <Grid Height="46">
+      <TextBox x:Name="Goal" MaxLength="40" VerticalContentAlignment="Center" Padding="11,0"
+               SelectionBrush="#54AC90" CaretBrush="#18715A" AutomationProperties.Name="专注目标">
+        <TextBox.Template>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Field" BorderBrush="#D6E1DD" BorderThickness="1" Background="#FBFCFB" CornerRadius="10">
+              <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Field" Property="BorderBrush" Value="#2D886F"/>
+                <Setter TargetName="Field" Property="Background" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </TextBox.Template>
+      </TextBox>
+      <TextBlock x:Name="Hint" Text="写下这次想完成的事（选填）" IsHitTestVisible="False"
+                 Margin="14,0,0,0" VerticalAlignment="Center" Foreground="#84918C"/>
+    </Grid>
+    <UniformGrid x:Name="Goals" Rows="1" Margin="-4,12,-4,0" Height="36"/>
+
+    <Border Height="1" Background="#E7ECE9" Margin="0,26,0,0"/>
+    <Grid Margin="0,19,0,0" Height="36">
+      <TextBlock VerticalAlignment="Center" FontWeight="DemiBold" FontSize="15" Text="计时背景"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="White" Width="87" Tag="selected">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource LineIcon}" Data="M13,9 A4,4 0 1 1 5,9 A4,4 0 1 1 13,9 M9,1 V2 M9,16 V17 M1,9 H2 M16,9 H17 M3.3,3.3 L4.1,4.1 M13.9,13.9 L14.7,14.7 M3.3,14.7 L4.1,13.9 M13.9,4.1 L14.7,3.3"/>
+            <TextBlock Text="纯白"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="Night" Width="87" Margin="8,0">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource LineIcon}" Data="M15.9,11 A7.2,7.2 0 1 1 7,2.2 A6.5,6.5 0 0 0 15.9,11Z"/>
+            <TextBlock Text="夜色"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="Local" Width="128" ToolTip="选择本地图片或视频，视频会静音循环播放">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource LineIcon}" Data="M4,2.5 H14 Q16,2.5 16,4.5 V13.5 Q16,15.5 14,15.5 H4 Q2,15.5 2,13.5 V4.5 Q2,2.5 4,2.5Z M2,12 L6.5,8 L11,12 L13,10 L16,13 M12.5,6.5 A1,1 0 1 1 10.5,6.5 A1,1 0 1 1 12.5,6.5"/>
+            <TextBlock x:Name="LocalLabel" Text="本地壁纸" MaxWidth="83" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+    <TextBlock x:Name="Error" Height="26" TextAlignment="Center" FontSize="13" Foreground="#B44128" Padding="0,3,0,0"/>
+    <Button x:Name="Start" Foreground="White" Height="52" FontSize="17" FontWeight="Bold" IsDefault="True">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="StartPanel" CornerRadius="13" Background="#1B725B">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Fill="White" VerticalAlignment="Center" Margin="0,1,11,0"
+                    Data="M1,2 Q1,-.5 3.4,1 L14,7.2 Q16,8.5 14,9.8 L3.4,16 Q1,17.5 1,15 Z"/>
+              <TextBlock Text="开始专注"/>
+            </StackPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="StartPanel" Property="Background" Value="#125F4B"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="StartPanel" Property="Background" Value="#0D503E"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Button.Template>
+    </Button>
+  </StackPanel>
+</Grid>
